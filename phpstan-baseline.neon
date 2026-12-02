@@ -1,7 +1,7 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Return type \(Doctrine1\\Adapter\\Statement\\Mock\|null\) of method Doctrine1\\Adapter\\Mock\:\:prepare\(\) should be compatible with return type \(PDOStatement\|false\) of method PDO\:\:prepare\(\)$#'
+			message: '#^Return type \(Doctrine1\\Adapter\\Statement\\Mock\) of method Doctrine1\\Adapter\\Mock\:\:prepare\(\) should be compatible with return type \(PDOStatement\|false\) of method PDO\:\:prepare\(\)$#'
 			identifier: method.childReturnType
 			count: 1
 			path: src/Adapter/Mock.php

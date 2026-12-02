@@ -75,9 +75,8 @@ class Mock extends PDO
         $this->exception = [$name, $message, $code];
     }
 
-    /** @return \Doctrine1\Adapter\Statement\Mock|null */
     #[\ReturnTypeWillChange]
-    public function prepare(string $query, array $options = []): \Doctrine1\Adapter\Statement\Mock|null
+    public function prepare(string $query, array $options = []): \Doctrine1\Adapter\Statement\Mock
     {
         $mock = new \Doctrine1\Adapter\Statement\Mock($this);
         $mock->queryString = $query;

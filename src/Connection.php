@@ -831,14 +831,14 @@ abstract class Connection extends Configurable implements \Countable, \IteratorA
         try {
             $event = new Event($this, Event::CONN_PREPARE, $statement);
             $this->getListener()->prePrepare($event);
-            /** @var Connection\Statement|PDOStatement */
-            $stmt = $this->getDbh()->prepare($statement);
-            $this->getListener()->postPrepare($event);
-            if ($stmt instanceof PDOStatement) {
-                $stmt = new Connection\Statement($this, $stmt, $aliases);
-            } else {
+            $dbh = $this->getDbh();
+            if ($dbh instanceof Mock) {
+                $stmt = $dbh->prepare($statement);
                 $stmt->setBindAliases($aliases);
+            } else {
+                $stmt = new Connection\Statement($this, $this->ensureStatement($dbh->prepare($statement), $statement), $aliases);
             }
+            $this->getListener()->postPrepare($event);
             return $stmt;
         } catch (PDOException $e) {
             $this->rethrowException($e, $this, $statement);
@@ -916,13 +916,14 @@ abstract class Connection extends Configurable implements \Countable, \IteratorA
             } else {
                 $event = new Event($this, Event::CONN_QUERY, $query, $params);
                 $this->getListener()->preQuery($event);
-                /** @var Connection\Statement|PDOStatement */
-                $stmt = $this->getDbh()->query($query);
+                $dbh = $this->getDbh();
+                if ($dbh instanceof Mock) {
+                    $stmt = $dbh->query($query);
+                } else {
+                    $stmt = new Connection\Statement($this, $this->ensureStatement($dbh->query($query), $query));
+                }
                 $this->incrementQueryCount();
                 $this->getListener()->postQuery($event);
-                if ($stmt instanceof PDOStatement) {
-                    $stmt = new Connection\Statement($this, $stmt);
-                }
                 return $stmt;
             }
         } catch (PDOException $e) {
@@ -969,7 +970,18 @@ abstract class Connection extends Configurable implements \Countable, \IteratorA
      * @throws PDOException
      * @return never
      */
-    public function rethrowException(PDOException $e, mixed $invoker, ?string $query = null): void
+    /**
+     * PDO only returns false on failure when not in exception mode, which is always enabled by connect()
+     */
+    private function ensureStatement(PDOStatement|false $stmt, string $query): PDOStatement
+    {
+        if ($stmt === false) {
+            throw new Exception("Failed to execute query: $query");
+        }
+        return $stmt;
+    }
+
+    public function rethrowException(PDOException $e, mixed $invoker, ?string $query = null): never
     {
         $event = new Event($this, Event::CONN_ERROR);
         $this->getListener()->preError($event);
