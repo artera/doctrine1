@@ -102,7 +102,7 @@ abstract class Graph extends AbstractHydrator
             $table = $this->queryComponents[$rootAlias]['table'];
 
             if ($table->getConnection()->getPortability() & \Doctrine1\Core::PORTABILITY_RTRIM) {
-                array_map('rtrim', $data);
+                $data = array_map(fn ($value) => is_string($value) ? rtrim($value) : $value, $data);
             }
 
             $id = $idTemplate; // initialize the id-memory
