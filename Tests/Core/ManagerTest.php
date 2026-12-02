@@ -24,7 +24,7 @@ class ManagerTest extends DoctrineUnitTestCase
 
     public function testCount()
     {
-        $this->assertTrue(is_integer(count(static::$manager)));
+        $this->assertTrue(is_int(count(static::$manager)));
     }
 
     public function testGetCurrentConnection()
@@ -34,7 +34,7 @@ class ManagerTest extends DoctrineUnitTestCase
 
     public function testGetConnections()
     {
-        $this->assertTrue(is_integer(count(static::$manager->getConnections())));
+        $this->assertTrue(is_int(count(static::$manager->getConnections())));
     }
 
     public function testClassifyTableize()

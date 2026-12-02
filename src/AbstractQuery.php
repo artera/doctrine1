@@ -958,7 +958,7 @@ abstract class AbstractQuery
             } else {
                 $stmt = $this->doExecute($params);
 
-                if (is_integer($stmt)) {
+                if (is_int($stmt)) {
                     return $stmt;
                 }
 

@@ -790,7 +790,7 @@ class RecordTest extends DoctrineUnitTestCase
     {
         $user = static::$connection->getTable('User')->find(4);
 
-        $this->assertTrue(is_integer($user->count()));
+        $this->assertTrue(is_int($user->count()));
     }
 
     public function testGetReference()

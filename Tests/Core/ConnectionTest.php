@@ -145,7 +145,7 @@ class ConnectionTest extends DoctrineUnitTestCase
 
     public function testCount(): void
     {
-        $this->assertTrue(is_integer(count(static::$connection)));
+        $this->assertTrue(is_int(count(static::$connection)));
     }
 
     public function testGetIterator(): void
