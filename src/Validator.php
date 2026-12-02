@@ -101,8 +101,14 @@ class Validator
             return true;
         } elseif ($var === null) {
             return true;
-        } elseif (is_object($var) && !$var instanceof \DateTimeInterface) {
-            return $type === Type::Object;
+        } elseif (is_object($var)) {
+            if ($type === Type::Object) {
+                return true;
+            }
+            // dates are further checked by the type specific validators
+            if (!$var instanceof \DateTimeInterface) {
+                return false;
+            }
         } elseif (is_array($var)) {
             return $type === Type::Array;
         }
@@ -112,8 +118,7 @@ class Validator
             Type::Integer => (string) $var == strval(round(floatval($var))),
             Type::String => is_string($var) || is_numeric($var),
             Type::BLOB => is_string($var) || is_resource($var),
-            Type::Array => false,
-            Type::Object => is_object($var),
+            Type::Array, Type::Object => false,
             Type::Boolean => is_bool($var) || (is_numeric($var) && ($var == 0 || $var == 1)),
             Type::Timestamp => (new Validator\Timestamp())->isValid($var),
             Type::Time => (new Validator\Time())->isValid($var),

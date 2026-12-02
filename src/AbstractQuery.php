@@ -1838,7 +1838,7 @@ abstract class AbstractQuery
     }
 
     /**
-     * @phpstan-self-out ($hydrationMode is HydrationMode::OnDemandArray ? static<Record, Type, Collection\OnDemand<array<string, mixed>>> : ($hydrationMode is HydrationMode::OnDemand ? static<Record, Type, Collection\OnDemand<Record>> : ($hydrationMode is HydrationMode::Record ? static<Record, Type, Collection<Record>> : ($hydrationMode is HydrationMode::Array ? static<Record, Type, array<array<string, mixed>>> : static<Record, Type, Collection<Record>|Collection\OnDemand<Record>|Collection\OnDemand<array<string, mixed>>|array|int|float|string|bool>))))
+     * @return $this
      */
     public function setHydrationMode(HydrationMode $hydrationMode): static
     {

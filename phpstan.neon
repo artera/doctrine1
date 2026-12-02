@@ -15,9 +15,5 @@ parameters:
   ignoreErrors:
     - '#Unsafe usage of new static#'
     - '#Method Doctrine1\\Relation\\Parser::completeDefinition\(\) should return array#'
-    - message: '#(has|with) no (return )?type specified#'
-      paths: [Tests/*, Tests/*/*]
-    - message: '#has an unused parameter#'
-      paths: [Tests/*, Tests/*/*]
     - identifier: missingType.iterableValue
     - identifier: missingType.generics

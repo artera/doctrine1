@@ -255,9 +255,7 @@ class Manager extends Configurable implements \Countable, \IteratorAggregate
 
         // Decode adapter information
         if (is_array($adapter)) {
-            foreach ($adapter as $key => $value) {
-                $adapter[$key] = $value ? urldecode($value) : null;
-            }
+            $adapter = array_map(fn ($value) => $value ? urldecode((string) $value) : null, $adapter);
         }
 
         // initialize the default attributes

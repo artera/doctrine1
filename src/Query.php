@@ -169,7 +169,7 @@ class Query extends AbstractQuery implements \Countable
 
     /**
      * @return static
-     * @phpstan-return static<\Doctrine1\Record>
+     * @phpstan-return static<\Doctrine1\Record, Query\Type>
      */
     public function createSubquery(): self
     {
