@@ -40,13 +40,13 @@ while (($line = fgets($file)) !== false) {
         $message = substr($line, 9);
 
         if (strpos($message, "%") !== false && $message !== "%s") {
-            $message = preg_quote($message);
+            $message = preg_quote($message, "/");
             $message = preg_replace("/%(?:(?:\\\\\\.)?(?:\\\\\\*)?s|\d{0,2}x)/", "(.*?)", $message) ?? $message;
             $message = preg_replace("/%(?:l?l?[ud]|zu|\d{0,2}d)/", "(\d+?)", $message) ?? $message;
             $message = preg_replace("/%f/", "(\d+?(?:.\d+)?)", $message) ?? $message;
             $message = preg_replace("/%c/", "$1(.)", $message) ?? $message;
             $message = var_export($message, true);
-            $matchformat .= "            self::$descr => $message,\n";
+            $matchformat .= "        self::{$descr}->value => $message,\n";
         }
     }
 }
@@ -57,13 +57,15 @@ $matchformat = trim($matchformat);
 
 echo <<<EOF
 
+    /** Regexes matching the message of each error code, used to extract its arguments */
+    private const MESSAGE_REGEX = [
+        $matchformat
+    ];
+
     /** @phpstan-return string[]|null */
     public function scanMessage(string \$message): ?array
     {
-        \$regex = match (\$this) {
-            $matchformat
-            default => null,
-        };
+        \$regex = self::MESSAGE_REGEX[\$this->value] ?? null;
         if (\$regex === null || !preg_match("/^\$regex\$/", \$message, \$matches)) {
             return null;
         }
