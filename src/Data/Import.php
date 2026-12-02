@@ -165,7 +165,7 @@ class Import extends \Doctrine1\Data
                 $func = 'set' . \Doctrine1\Inflector::classify($key);
                 $obj->$func($value);
             } elseif ($obj->getTable()->hasField($key)) {
-                if ($obj->getTable()->getTypeOf($key) == 'object') {
+                if ($obj->getTable()->getTypeOf($key) === \Doctrine1\Column\Type::Object) {
                     $value = unserialize($value);
                 }
                 $obj->set($key, $value);
