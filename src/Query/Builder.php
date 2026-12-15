@@ -2,10 +2,40 @@
 
 namespace Doctrine1\Query;
 
+use Illuminate\Database\Connection;
 use Illuminate\Database\Query\Expression;
 
 class Builder extends \Staudenmeir\LaravelCte\Query\Builder
 {
+    /**
+     * MySQL optimizer hints of this query block
+     *
+     * @var list<Hint>
+     */
+    public array $optimizerHints = [];
+
+    /**
+     * Add MySQL optimizer hints to this query block (ignored by other databases)
+     *
+     * @return $this
+     */
+    public function optimizerHints(Hint ...$hints): static
+    {
+        array_push($this->optimizerHints, ...$hints);
+        return $this;
+    }
+
+    /**
+     * @inheritdoc
+     */
+    protected function getQueryGrammar(Connection $connection)
+    {
+        if ($connection->getDriverName() === 'mysql') {
+            return new Grammars\MySqlGrammar($connection);
+        }
+        return parent::getQueryGrammar($connection);
+    }
+
     /**
      * Add a select expression to the query.
      *
