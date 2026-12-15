@@ -118,6 +118,23 @@ class BuilderTest extends DoctrineUnitTestCase
         static::assertEquals('select /*+ MAX_EXECUTION_TIME(500) */ count(*) as `aggregate` from `user`', $query->toSql());
     }
 
+    public function testOptimizerHintsOnDoctrineMysqlConnections()
+    {
+        $manager = \Doctrine1\Manager::getInstance();
+        $current = $manager->getCurrentConnection();
+        $connection = $manager->openConnection(new \Doctrine1\Adapter\Mock('mysql'), 'optimizer-hints', false);
+        try {
+            $sql = $connection->iquery()
+                ->optimizerHints(Hint::joinPrefix('g'))
+                ->from('user')
+                ->toSql();
+            static::assertEquals('select /*+ JOIN_PREFIX(`g`) */ * from `user`', $sql);
+        } finally {
+            $manager->closeConnection($connection);
+            $manager->setCurrentConnection($current->getName());
+        }
+    }
+
     public function testOptimizerHintsAreIgnoredByOtherDatabases()
     {
         $sql = static::$connection->iquery()

@@ -39,7 +39,7 @@ use Illuminate\Database\Query\Builder as QueryBuilder;
 abstract class Connection extends Configurable implements \Countable, \IteratorAggregate, \Serializable
 {
     /** @var class-string<\Illuminate\Database\Query\Grammars\Grammar> */
-    protected const ILLUMINATE_GRAMMAR_CLASS = \Staudenmeir\LaravelCte\Query\Grammars\MySqlGrammar::class;
+    protected const ILLUMINATE_GRAMMAR_CLASS = Query\Grammars\MySqlGrammar::class;
 
     protected ?PDO $dbh = null;
 
